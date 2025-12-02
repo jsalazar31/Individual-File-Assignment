@@ -1,0 +1,29 @@
+def csv_to_dict_list(filename, delimiter=","):
+    data = []
+
+    with open(filename, "r", encoding="utf-8") as f:
+        lines = f.read().strip().split("\n")
+
+    # First line → keys
+    keys = [k.strip() for k in lines[0].split(delimiter)]
+
+    # Remaining lines → values
+    for line in lines[1:]:
+        values = [v.strip() for v in line.split(delimiter)]
+
+        row_dict = {}
+        for i in range(len(keys)):
+            # Safely handle short rows
+            value = values[i] if i < len(values) else ""
+            row_dict[keys[i]] = value
+
+        data.append(row_dict)
+
+    return data
+
+
+# Example usage:
+if __name__ == "__main__":
+    result = csv_to_dict_list("1.08_Crash_Data_Report_(detail).csv")
+    for row in result:
+        print(row)
